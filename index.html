@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hamze General Trading | Oils, Filters, Tires, Batteries & Tire Tools</title>
+  <meta name="description" content="Hamze General Trading supplies oils, greases, filters, tires, batteries, tire tools, additives and coolants across Lebanon. Browse the range and order on WhatsApp." />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Link previews (WhatsApp, Facebook, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hamze General Trading" />
+  <meta property="og:title" content="Hamze General Trading | Lubricants &amp; more across Lebanon" />
+  <meta property="og:description" content="Engine oils, gear oils, ATF and greases from Wolver and Lukoil, plus filters, tires, batteries and more. Order on WhatsApp." />
+  <meta property="og:image" content="images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Installable app -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Hamze" />
+
+  <!-- Business details for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoPartsStore",
+    "name": "Hamze General Trading",
+    "description": "Wholesale and retail supplier of lubricants, filters, tires, batteries, tire tools, additives and coolants in Lebanon.",
+    "telephone": "+961 71 541 633",
+    "email": "info@hamzetrading.com",
+    "image": "images/og-image.jpg",
+    "logo": "images/logo.png",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Saraain El Tahta",
+      "addressRegion": "Bekaa",
+      "addressCountry": "LB"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    }],
+    "brand": [{ "@type": "Brand", "name": "Wolver" }, { "@type": "Brand", "name": "Lukoil" }]
+  }
+  </script>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- ================= ICON SPRITE ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-oil" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+      <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7V4h3v3M14 7V4h3v3M6.5 13.5h3M14.5 13.5h3M16 12v3"/></symbol>
+      <symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+      <symbol id="i-fluid" viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-4 5v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7l-4-5V3"/><path d="M6 14h12"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-cash" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/><path d="m9 4 3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      <symbol id="i-spray" viewBox="0 0 24 24"><path d="M3 3h.01M7 5h.01M11 7h.01M3 7h.01M7 9h.01M3 11h.01"/><rect width="4" height="4" x="15" y="5"/><path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2"/><path d="m13 14 8-2M13 19l8-2"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__info">
+        <a href="tel:+96171541633"><svg class="icon"><use href="#i-phone"/></svg><span>+961 71 541 633</span></a>
+        <a href="mailto:info@hamzetrading.com"><svg class="icon"><use href="#i-mail"/></svg><span>info@hamzetrading.com</span></a>
+      </div>
+      <div class="topbar__hours"><svg class="icon"><use href="#i-clock"/></svg><span>Mon – Sat · 8:00 – 18:00</span></div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo" aria-label="Hamze General Trading, home">
+        <img class="logo__mark" src="images/logo.webp" alt="" width="240" height="318" />
+        <span class="logo__text">
+          <strong>HAMZE</strong>
+          <small>General Trading</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link">Home</a></li>
+          <li><a href="#products" class="nav__link">Products</a></li>
+          <li><a href="#process" class="nav__link">How to Order</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#faq" class="nav__link">FAQ</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="cart-btn" id="cartOpen" aria-label="Open cart" aria-controls="cart" aria-expanded="false">
+          <svg class="icon icon--lg"><use href="#i-cart"/></svg>
+          <span class="cart-btn__label">Cart</span>
+          <span class="cart-btn__count" id="cartCount" hidden>0</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <svg class="icon icon--lg"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= ENTRANCE: filmed truck arrival (js/entrance.js) ================= -->
+    <section class="arrival" id="arrival" aria-label="Hamze General Trading delivers lubricants, tires, filters and batteries">
+      <div class="arrival__stage" id="arrivalStage">
+        <video class="arrival__video" id="arrivalVideo" muted playsinline preload="auto" aria-hidden="true" tabindex="-1">
+          <source src="images/arrival/arrival.mp4" type="video/mp4" />
+        </video>
+        <canvas class="arrival__canvas" id="arrivalCanvas" aria-hidden="true"></canvas>
+        <div class="arrival__xr" aria-hidden="true"></div>
+        <div class="arrival__shade" aria-hidden="true"></div>
+
+        <div class="container arrival__top">
+          <p class="arrival__kicker">Hamze General Trading <span>· Lebanon</span></p>
+          <p class="arrival__meta">Wholesale &amp; retail · Delivered</p>
+        </div>
+
+        <div class="container arrival__copy arrival__copy--intro">
+          <p class="arrival__label"><b>01</b> / Just arrived</p>
+          <h2 class="arrival__title">We deliver what<br /><em>keeps you moving.</em></h2>
+          <p class="arrival__lead">Lubricants, oils, tires, filters and batteries, unloaded at your door across Lebanon.</p>
+          <div class="arrival__actions">
+            <a href="#products" class="btn btn--accent btn--lg">Shop now <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <button type="button" class="btn btn--ghost btn--lg" id="arrivalReplay">Replay delivery</button>
+          </div>
+        </div>
+
+        <div class="container arrival__copy arrival__copy--yard">
+          <p class="arrival__label"><b>02</b> / Our yard</p>
+          <h2 class="arrival__title">Stocked on the pallet,<br /><em>ready for your garage.</em></h2>
+        </div>
+
+        <div class="container arrival__copy arrival__copy--xray">
+          <p class="arrival__label"><b>03</b> / Every product, accounted for</p>
+          <h2 class="arrival__title">Built on a <em>real inventory.</em></h2>
+          <ul class="arrival__stats" id="arrivalStats"></ul>
+        </div>
+
+        <a class="yard-label" data-anchor="oils" data-jump="oils" href="#products" tabindex="-1"><b>01</b> Oils &amp; drums</a>
+        <a class="yard-label" data-anchor="tires" data-jump="tires" href="#products" tabindex="-1"><b>02</b> Tires</a>
+        <a class="yard-label" data-anchor="batteries" data-jump="batteries" href="#products" tabindex="-1"><b>03</b> Batteries</a>
+        <a class="yard-label" data-anchor="filters" data-jump="filters" href="#products" tabindex="-1"><b>04</b> Filters</a>
+
+        <div class="container arrival__bottom">
+          <div class="arrival__time" aria-hidden="true">
+            <span>Arrival</span>
+            <span class="arrival__track"><span class="arrival__bar" id="arrivalBar"></span></span>
+            <span>Yard · X-ray</span>
+          </div>
+          <a href="#home" class="arrival__hint">Scroll to explore <svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <div class="arrival__fade" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <canvas class="hero__oil" id="heroOil" aria-hidden="true"></canvas>
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="container hero__meta" aria-hidden="true">
+        <span>Wholesale &amp; retail · Across Lebanon</span>
+        <span>Oils · Filters · Tires · Batteries</span>
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__label"><b>01</b> / Lubricants &amp; more</p>
+          <h1 class="hero__title">
+            <span class="line line--gold"><span class="oil-word" id="oilWord">Lubricants</span></span>
+            <span class="line"><em>&amp; <span class="rotator" id="rotator" aria-live="polite">more</span>,</em></span>
+            <span class="line"><span>for every vehicle.</span></span>
+          </h1>
+          <p class="hero__lead reveal">
+            Engine oils, gear oils, ATF and greases from brands like Wolver, plus filters, tires, batteries,
+            tire tools, additives and coolants. Wholesale supply across Lebanon: add to cart and order on WhatsApp.
+          </p>
+          <div class="hero__actions reveal">
+            <a href="#products" class="btn btn--accent btn--lg" data-jump="oils">Shop Lubricants <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="#products" class="btn btn--ghost btn--lg">All Products</a>
+          </div>
+          <div class="grade-finder reveal">
+            <span class="grade-finder__label">Find your grade</span>
+            <ul class="grade-finder__list">
+              <li><button type="button" class="grade" data-grade="0W-20">0W-20</button></li>
+              <li><button type="button" class="grade" data-grade="5W-30">5W-30</button></li>
+              <li><button type="button" class="grade" data-grade="5W-40">5W-40</button></li>
+              <li><button type="button" class="grade" data-grade="10W-40">10W-40</button></li>
+              <li><button type="button" class="grade" data-grade="15W-40">15W-40</button></li>
+              <li><button type="button" class="grade" data-grade="ATF">ATF</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="showcase" id="showcase">
+            <div class="showcase__glow" aria-hidden="true"></div>
+            <div class="showcase__stage" id="showcaseStage">
+              <div class="showcase__floor" aria-hidden="true"></div>
+              <button type="button" class="can" style="--i:0" data-product="Wolver HighTec 0W-20"><img src="images/hero/hightec-0w-20.webp" alt="Wolver HighTec 0W-20" width="264" height="420" draggable="false" /></button>
+              <button type="button" class="can" style="--i:1" data-product="Wolver Ecotec 5W-30"><img src="images/hero/ecotec-5w-30.webp" alt="Wolver Ecotec 5W-30" width="264" height="420" draggable="false" /></button>
+              <button type="button" class="can" style="--i:2" data-product="Wolver Rally ST 5W-50"><img src="images/hero/rally-st-5w-50.webp" alt="Wolver Rally ST 5W-50" width="273" height="420" draggable="false" /></button>
+              <button type="button" class="can" style="--i:3" data-product="Wolver ProTec 0W-30"><img src="images/hero/protec-0w-30.webp" alt="Wolver ProTec 0W-30" width="257" height="420" draggable="false" /></button>
+              <button type="button" class="can" style="--i:4" data-product="Wolver UltraTec 5W-40"><img src="images/hero/ultratec-5w-40.webp" alt="Wolver UltraTec 5W-40" width="243" height="420" draggable="false" /></button>
+              <button type="button" class="can" style="--i:5" data-product="Wolver Super Dynamic 15W-40"><img src="images/hero/super-dynamic-15w-40.webp" alt="Wolver Super Dynamic 15W-40" width="261" height="420" draggable="false" /></button>
+              <button type="button" class="can" style="--i:6" data-product="Wolver Rally Special 10W-60"><img src="images/hero/rally-special-10w-60.webp" alt="Wolver Rally Special 10W-60" width="232" height="420" draggable="false" /></button>
+              <button type="button" class="can" style="--i:7" data-product="Wolver SuperTec 5W-40"><img src="images/hero/supertec-5w-40.webp" alt="Wolver SuperTec 5W-40" width="268" height="420" draggable="false" /></button>
+            </div>
+
+            <div class="float-card float-card--1" aria-hidden="true">
+              <span class="float-card__icon"><svg class="icon"><use href="#i-oil"/></svg></span>
+              <span><strong>Engine Oils</strong><small>0W-16 → 10W-60</small></span>
+            </div>
+            <div class="float-card float-card--2" aria-hidden="true">
+              <span class="float-card__icon"><svg class="icon"><use href="#i-gauge"/></svg></span>
+              <span><strong>Transmission</strong><small>ATF · Gear oils</small></span>
+            </div>
+            <span class="showcase__hint" aria-hidden="true">Drag to spin</span>
+          </div>
+
+          <div class="showcase__bar">
+            <button type="button" class="showcase__nav" id="canPrev" aria-label="Previous product"><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="showcase__info" id="canInfo">
+              <span class="showcase__name" id="canName">Wolver HighTec 0W-20</span>
+              <span class="showcase__cta">View in catalog <svg class="icon"><use href="#i-arrow"/></svg></span>
+            </button>
+            <button type="button" class="showcase__nav" id="canNext" aria-label="Next product"><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero__strip">
+        <nav class="hero__cats" aria-label="Shop by category">
+          <a href="#products" data-jump="oils"><b>01</b>Oils</a>
+          <a href="#products" data-jump="filters"><b>02</b>Filters</a>
+          <a href="#products" data-jump="tires"><b>03</b>Tires</a>
+          <a href="#products" data-jump="batteries"><b>04</b>Batteries</a>
+          <a href="#products" data-jump="tools"><b>05</b>Tire tools</a>
+          <a href="#products" data-jump="additives"><b>06</b>Additives</a>
+          <a href="#products" data-jump="coolant"><b>07</b>Coolant</a>
+        </nav>
+        <div class="hero__time">
+          <span id="heroClock" aria-hidden="true">01 / 08</span>
+          <span class="hero__track" aria-hidden="true"><span class="hero__bar" id="heroBar"></span></span>
+          <a href="#range" class="hero__explore">Scroll to explore <svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats" id="stats" aria-label="Company in numbers">
+      <div class="container stats__grid">
+        <div class="stat reveal">
+          <span class="stat__num" data-count="15" data-suffix="+">0</span>
+          <span class="stat__label">Years in trading</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-count="1200" data-suffix="+">0</span>
+          <span class="stat__label">Orders delivered</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-count="50" data-suffix="+">0</span>
+          <span class="stat__label">Brands in stock</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-count="24" data-suffix="h">0</span>
+          <span class="stat__label">Order reply time</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LUKOIL IN MOTION (scroll-scrubbed 3D video) ================= -->
+    <section class="reel" id="motion" aria-label="Lukoil in motion">
+      <div class="reel__stage" id="reelStage">
+        <div class="container reel__top">
+          <p class="story__kicker">Lukoil <span>· In motion</span></p>
+          <p class="story__meta">Genesis · Luxe · Avantgarde</p>
+        </div>
+
+        <h2 class="reel__title">
+          <span class="line"><span>Lukoil,</span></span>
+          <span class="line"><em>in motion.</em></span>
+        </h2>
+
+        <div class="reel__scene">
+          <div class="reel__screen" id="reelScreen">
+            <canvas class="reel__canvas" id="reelCanvas" width="848" height="478" role="img"
+              aria-label="Lukoil Genesis, Luxe and Avantgarde cans lifting off a dark studio floor"></canvas>
+            <span class="reel__glare" aria-hidden="true"></span>
+            <p class="reel__cap reel__cap--1"><b>01</b> Genesis Special<br /><span>Synthetic protection for modern engines</span></p>
+            <p class="reel__cap reel__cap--2"><b>02</b> The full Lukoil range<br /><span id="reelCount">Cars, trucks, gearboxes and bikes</span></p>
+            <span class="reel__loader" id="reelLoader" aria-hidden="true">Loading 0%</span>
+          </div>
+          <span class="reel__floor" aria-hidden="true"></span>
+        </div>
+
+        <div class="container reel__bottom">
+          <div class="story__time" aria-hidden="true">
+            <span id="reelClock">00:00.00</span>
+            <span class="story__track"><span class="story__bar" id="reelBar"></span></span>
+            <span>00:06.00</span>
+            <span class="story__hint">Scroll to play</span>
+          </div>
+          <button type="button" class="btn btn--accent reel__cta" id="reelCta">Shop Lukoil <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OIL RANGE (scroll story) ================= -->
+    <section class="story" id="range" aria-label="Our oil range">
+      <div class="story__stage">
+        <canvas class="story__liquid" id="storyLiquid" aria-hidden="true"></canvas>
+        <div class="story__shade" aria-hidden="true"></div>
+        <span class="story__num" id="storyNum" aria-hidden="true">01</span>
+
+        <div class="container story__top">
+          <p class="story__kicker">Our oil range <span>· Lubricants &amp; more</span></p>
+          <p class="story__meta">Wolver · Lukoil <span>· Lebanon</span></p>
+        </div>
+
+        <div class="container story__body">
+          <div class="story__copy" id="storyCopy"></div>
+          <div class="story__shelf" id="storyShelf" aria-hidden="true"></div>
+        </div>
+
+        <div class="container story__bottom">
+          <div class="story__tabs" id="storyTabs" role="tablist" aria-label="Oil types"></div>
+          <div class="story__time" aria-hidden="true">
+            <span id="storyClock">00:00.00</span>
+            <span class="story__track"><span class="story__bar" id="storyBar"></span></span>
+            <span>00:10.00</span>
+            <span class="story__hint">Scroll to explore</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section class="section" id="products">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Our Products</p>
+          <h2 class="section__title">Every product a vehicle runs on</h2>
+          <p class="section__lead">Pick a category, add products to your cart, then send the whole order to us on WhatsApp.</p>
+        </header>
+
+        <div class="catalog">
+          <div class="cat-tiles">
+            <button type="button" class="cat-tile cat-tile--wide reveal" data-filter="oils">
+              <img src="images/lubricants.jpg" alt="Engine oil being poured into a car engine" width="800" height="600" loading="lazy" />
+              <span class="cat-tile__num" aria-hidden="true">01</span>
+              <span class="cat-tile__body">
+                <span class="cat-tile__name">Oils</span>
+                <span class="cat-tile__meta">Car, truck &amp; motorcycle oils, transmission oils, greases</span>
+              </span>
+              <span class="cat-tile__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            </button>
+            <button type="button" class="cat-tile reveal" data-filter="filters">
+              <img src="images/filters.jpg" alt="Oil filter cartridge next to its box" width="800" height="600" loading="lazy" />
+              <span class="cat-tile__num" aria-hidden="true">02</span>
+              <span class="cat-tile__body">
+                <span class="cat-tile__name">Filters</span>
+                <span class="cat-tile__meta">Oil &amp; air filters</span>
+              </span>
+              <span class="cat-tile__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            </button>
+            <button type="button" class="cat-tile reveal" data-filter="tires">
+              <img src="images/tires.jpg" alt="Stack of car tires" width="800" height="600" loading="lazy" />
+              <span class="cat-tile__num" aria-hidden="true">03</span>
+              <span class="cat-tile__body">
+                <span class="cat-tile__name">Tires</span>
+                <span class="cat-tile__meta">PCR, TBR &amp; motorcycle</span>
+              </span>
+              <span class="cat-tile__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            </button>
+            <button type="button" class="cat-tile reveal" data-filter="batteries">
+              <img src="images/batteries.jpg" alt="Mechanic fitting a car battery" width="800" height="600" loading="lazy" />
+              <span class="cat-tile__num" aria-hidden="true">04</span>
+              <span class="cat-tile__body">
+                <span class="cat-tile__name">Batteries</span>
+                <span class="cat-tile__meta">Car, heavy-duty, motorcycle, gel &amp; AGM</span>
+              </span>
+              <span class="cat-tile__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            </button>
+            <button type="button" class="cat-tile reveal" data-filter="tools">
+              <img src="images/tire-tools.jpg" alt="Tire shop with a tire changer and wheel balancer" width="800" height="600" loading="lazy" />
+              <span class="cat-tile__num" aria-hidden="true">05</span>
+              <span class="cat-tile__body">
+                <span class="cat-tile__name">Tire Tools</span>
+                <span class="cat-tile__meta">Repair &amp; service equipment</span>
+              </span>
+              <span class="cat-tile__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            </button>
+            <button type="button" class="cat-tile reveal" data-filter="additives">
+              <img src="images/additives.jpg" alt="Flasks of engine oil additive" width="800" height="600" loading="lazy" />
+              <span class="cat-tile__num" aria-hidden="true">06</span>
+              <span class="cat-tile__body">
+                <span class="cat-tile__name">Additives</span>
+                <span class="cat-tile__meta">Engine, transmission, fuel &amp; sprays</span>
+              </span>
+              <span class="cat-tile__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            </button>
+            <button type="button" class="cat-tile reveal" data-filter="coolant">
+              <img src="images/fluids.jpg" alt="Car engine bay with fluid reservoirs" width="800" height="600" loading="lazy" />
+              <span class="cat-tile__num" aria-hidden="true">07</span>
+              <span class="cat-tile__body">
+                <span class="cat-tile__name">Coolant &amp; Antifreeze</span>
+                <span class="cat-tile__meta">Ready-mix &amp; concentrate</span>
+              </span>
+              <span class="cat-tile__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            </button>
+          </div>
+
+          <div class="catalog__toolbar reveal" id="catalogToolbar">
+            <div class="tabs" role="tablist" aria-label="Product categories" id="tabs">
+              <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+              <button class="tab" role="tab" aria-selected="false" data-filter="oils">Oils</button>
+              <button class="tab" role="tab" aria-selected="false" data-filter="filters">Filters</button>
+              <button class="tab" role="tab" aria-selected="false" data-filter="tires">Tires</button>
+              <button class="tab" role="tab" aria-selected="false" data-filter="batteries">Batteries</button>
+              <button class="tab" role="tab" aria-selected="false" data-filter="tools">Tire Tools</button>
+              <button class="tab" role="tab" aria-selected="false" data-filter="additives">Additives</button>
+              <button class="tab" role="tab" aria-selected="false" data-filter="coolant">Coolant</button>
+            </div>
+            <label class="search">
+              <span class="sr-only">Search products</span>
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input type="search" id="productSearch" placeholder="Search products…" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="subfilters" id="oilFilters" role="group" aria-label="Filter oils" hidden>
+            <div class="subfilter">
+              <span class="subfilter__label">Brand</span>
+              <div class="chips" id="oilBrandChips"></div>
+            </div>
+            <div class="subfilter">
+              <span class="subfilter__label">Type</span>
+              <div class="chips" id="oilTypeChips"></div>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+          <div class="catalog__empty" id="catalogEmpty" hidden>
+            <p>No match for <strong id="catalogQuery">that</strong> online, but we may still have it in stock.</p>
+            <a class="btn btn--wa" id="catalogAsk" href="#contact" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Ask us on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW TO ORDER ================= -->
+    <section class="section section--dark" id="process">
+      <div class="container">
+        <header class="section__head section__head--center reveal">
+          <p class="eyebrow eyebrow--light">How to Order</p>
+          <h2 class="section__title">Order in 4 easy steps</h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <span class="step__icon"><svg class="icon icon--lg"><use href="#i-search"/></svg></span>
+            <h3 class="step__title">Browse</h3>
+            <p>Pick a category or search for the product you need.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <span class="step__icon"><svg class="icon icon--lg"><use href="#i-cart"/></svg></span>
+            <h3 class="step__title">Add to cart</h3>
+            <p>Set quantities and add the brand or size you want for each item.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <span class="step__icon"><svg class="icon icon--lg"><use href="#i-chat"/></svg></span>
+            <h3 class="step__title">Send on WhatsApp</h3>
+            <p>Your cart becomes a ready-made WhatsApp message. Just press send.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <span class="step__icon"><svg class="icon icon--lg"><use href="#i-truck"/></svg></span>
+            <h3 class="step__title">Delivery or pickup</h3>
+            <p>We confirm price and availability, then deliver or prepare it for pickup.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT / WHY US ================= -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about__text reveal">
+          <p class="eyebrow">About Hamze</p>
+          <h2 class="section__title">A trading partner workshops and distributors trust</h2>
+          <p>
+            Hamze General Trading is a family-run business that supplies automotive consumables and equipment
+            to retailers, workshops, garages and fleet operators across Lebanon.
+          </p>
+          <p>
+            Our promise is simple: trusted brands, fair prices and dependable delivery, every time.
+          </p>
+          <a href="#contact" class="btn btn--primary">Talk to our team <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="features">
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-cash"/></svg></span>
+            <h3>Wholesale prices</h3>
+            <p>Competitive prices for shops, workshops and fleets.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-clock"/></svg></span>
+            <h3>Fast replies</h3>
+            <p>We confirm your WhatsApp order quickly with price and availability.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-truck"/></svg></span>
+            <h3>Delivery</h3>
+            <p>We deliver across Lebanon, or prepare your order for pickup.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-shield"/></svg></span>
+            <h3>Trusted brands</h3>
+            <p>Genuine products from brands we know and stand behind.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BRANDS ================= -->
+    <section class="brands" aria-labelledby="brandsTitle">
+      <div class="container">
+        <p class="brands__label" id="brandsTitle">Brands we carry</p>
+        <div class="brand-groups" id="brandGroups"></div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="container faq">
+        <header class="section__head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section__title">Common questions</h2>
+          <p class="section__lead">Can't find your answer? <a href="#contact">Contact us</a>.</p>
+        </header>
+
+        <div class="accordion reveal">
+          <details class="acc">
+            <summary>How do I place an order?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+            <p>Add products to your cart, then press “Order via WhatsApp”. Your cart is sent to us as a WhatsApp message and we reply to confirm.</p>
+          </details>
+          <details class="acc">
+            <summary>Is there a minimum order?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+            <p>No. We serve single items as well as wholesale quantities for shops and workshops.</p>
+          </details>
+          <details class="acc">
+            <summary>Where are prices shown?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+            <p>Prices change often, so we confirm the current price and availability on WhatsApp when you send your order.</p>
+          </details>
+          <details class="acc">
+            <summary>Do you deliver?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+            <p>Yes, we deliver across Lebanon. You can also pick up your order from our warehouse in Saraain El Tahta.</p>
+          </details>
+          <details class="acc">
+            <summary>How can I pay?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+            <p>Cash on delivery or pickup, or bank transfer for larger orders.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section--dark" id="contact">
+      <div class="container contact">
+        <div class="contact__info reveal">
+          <p class="eyebrow eyebrow--light">Contact</p>
+          <h2 class="section__title">Get in touch</h2>
+          <p class="section__lead">Visit our warehouse, call us, or message us on WhatsApp. We reply fast.</p>
+
+          <ul class="contact__list">
+            <li>
+              <span class="contact__icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+              <span><small>Address</small>Saraain El Tahta, Bekaa, Lebanon</span>
+            </li>
+            <li>
+              <span class="contact__icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+              <span><small>Phone</small><a href="tel:+96171541633">+961 71 541 633</a></span>
+            </li>
+            <li>
+              <span class="contact__icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+              <span><small>Email</small><a href="mailto:info@hamzetrading.com">info@hamzetrading.com</a></span>
+            </li>
+            <li>
+              <span class="contact__icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+              <span><small>Working hours</small>Mon – Sat · 8:00 – 18:00</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact__map reveal">
+          <iframe
+            title="Hamze General Trading location"
+            src="https://www.google.com/maps?q=Saraain+El+Tahta,+Lebanon&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="logo logo--light" aria-label="Hamze General Trading, home">
+          <img class="logo__mark" src="images/logo.webp" alt="" width="240" height="318" />
+          <span class="logo__text"><strong>HAMZE</strong><small>General Trading</small></span>
+        </a>
+        <p>Supplying oils, filters, tires, batteries, tire tools, additives and coolants across Lebanon.</p>
+      </div>
+      <div>
+        <h3 class="footer__title">Company</h3>
+        <ul class="footer__links">
+          <li><a href="#about">About us</a></li>
+          <li><a href="#process">How to order</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">Products</h3>
+        <ul class="footer__links">
+          <li><a href="#products" data-jump="oils">Oils</a></li>
+          <li><a href="#products" data-jump="filters">Filters</a></li>
+          <li><a href="#products" data-jump="tires">Tires</a></li>
+          <li><a href="#products" data-jump="batteries">Batteries</a></li>
+          <li><a href="#products" data-jump="tools">Tire Tools</a></li>
+          <li><a href="#products" data-jump="additives">Additives</a></li>
+          <li><a href="#products" data-jump="coolant">Coolant</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">Get in touch</h3>
+        <ul class="footer__links">
+          <li><a href="tel:+96171541633">+961 71 541 633</a></li>
+          <li><a href="mailto:info@hamzetrading.com">info@hamzetrading.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> Hamze General Trading. All rights reserved.</p>
+      <details class="footer__credits">
+        <summary>Photo credits</summary>
+        <p>Photos from Wikimedia Commons, used under their stated licenses.</p>
+        <ul class="footer__credit-list" id="photoCredits">
+          <li><a href="https://commons.wikimedia.org/wiki/File:Pouring_engine_oil_to_motor.jpg" target="_blank" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Wk%C5%82ad_filtra_PL.JPG" target="_blank" rel="noopener">Beemwej</a> (CC BY-SA 3.0)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Car_battery.jpg" target="_blank" rel="noopener">Azorbli</a> (CC BY-SA 4.0)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Stack_of_tires_in_the_sun.jpg" target="_blank" rel="noopener">PheobeLongneck</a> (CC0)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:2023_Subaru_Outback_Limited_2.5_liter_4_cyl_engine_bay.jpg" target="_blank" rel="noopener">Colin Venable</a> (CC0)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Inside_a_Tire_Shop.jpg" target="_blank" rel="noopener">Visitor7</a> (CC BY-SA 3.0)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Ionic_liquid_anti-wear_additive_(16158051595).jpg" target="_blank" rel="noopener">Oak Ridge National Laboratory</a> (CC BY 2.0)</li>
+        </ul>
+      </details>
+    </div>
+  </footer>
+
+  <!-- ================= CART ================= -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <header class="cart__head">
+      <h2 class="cart__title" id="cartTitle">Your cart</h2>
+      <button type="button" class="cart__close" id="cartClose" aria-label="Close cart">
+        <svg class="icon icon--lg"><use href="#i-x"/></svg>
+      </button>
+    </header>
+    <div class="cart__body">
+      <ul class="cart__list" id="cartList"></ul>
+      <div class="cart__empty" id="cartEmpty">
+        <svg class="icon"><use href="#i-cart"/></svg>
+        <p>Your cart is empty.</p>
+        <a href="#products" class="btn btn--primary" id="cartBrowse">Browse products</a>
+      </div>
+    </div>
+    <footer class="cart__foot" id="cartFoot" hidden>
+      <label class="cart__label" for="cartNote">Note (optional)</label>
+      <textarea class="cart__note" id="cartNote" rows="2" placeholder="Your name, delivery area, anything else…"></textarea>
+      <button type="button" class="btn btn--wa btn--lg" id="cartSend">
+        <svg class="icon"><use href="#i-chat"/></svg> Order via WhatsApp
+      </button>
+      <button type="button" class="cart__clear" id="cartClear">Clear cart</button>
+    </footer>
+  </aside>
+  <dialog class="sheet" id="productSheet" aria-labelledby="sheetTitle">
+    <div class="sheet__inner" id="sheetBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= FLOATING ACTIONS ================= -->
+  <a class="fab fab--wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg class="icon icon--lg"><use href="#i-chat"/></svg>
+  </a>
+  <button class="fab fab--top" id="toTop" aria-label="Back to top">
+    <svg class="icon icon--lg"><use href="#i-up"/></svg>
+  </button>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/entrance.js" defer></script>
+</body>
+</html>
