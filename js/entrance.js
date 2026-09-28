@@ -124,7 +124,7 @@
       video.playbackRate = goal > .01 ? 4 : 1;
       if (crane > 0) finishArrival();
     }
-    const tArrive = arrived ? 1 : clamp01(video.currentTime / (video.duration || 10));
+    const tArrive = arrived ? 1 : clamp01(video.currentTime / (video.duration || 6.4));
 
     // Pick the picture: live video while arriving, crane frames after
     const fi = Math.min(FRAMES - 1, Math.round(crane * (FRAMES - 1)));
