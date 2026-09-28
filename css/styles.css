@@ -1014,6 +1014,21 @@ body.cart-open { overflow: hidden; }
 .js .feature.reveal.is-visible:nth-child(even) { transform: translateY(var(--space-6)); }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Anime.js motion layer (js/motion.js) */
+.steps { position: relative; }
+.steps__route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.steps__road { fill: none; stroke: rgba(148, 163, 184, .28); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
+.steps__line { fill: none; stroke: var(--oil, #F59E0B); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(245, 158, 11, .6)); }
+.steps__truck {
+  position: absolute; left: 0; top: 0; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+  border-radius: 50%; background: #FDE68A; color: var(--color-primary-900); box-shadow: 0 6px 18px -6px rgba(245, 158, 11, .9); opacity: 0; pointer-events: none;
+}
+.steps__truck .icon { width: 22px; height: 22px; }
+.cart-fly {
+  position: fixed; z-index: 300; width: 72px; height: 72px; border-radius: 50%; pointer-events: none;
+  background: #fff center / cover no-repeat; border: 3px solid #fff; box-shadow: 0 12px 30px -8px rgba(15, 23, 42, .55);
+}
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
 @keyframes bump { 40% { transform: scale(1.12); } }
