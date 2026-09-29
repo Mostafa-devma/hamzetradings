@@ -19,6 +19,15 @@ const CATEGORIES = {
   coolant:   { step: "07", label: "Coolant & Antifreeze",   brands: [] },
 };
 
+// Brand logos in images/brands/<file>.webp (brands without one show as text)
+const BRAND_LOGOS = {
+  Doublestar: "doublestar", iLink: "ilink", VinMax: "vinmax", Maxzez: "maxzez",
+  AK: "ak", Euro: "euro", "Five Lotus": "five-lotus", Neosung: "neosung", Apollo: "apollo", Tianneng: "tianneng",
+};
+const brandBadge = (b) => BRAND_LOGOS[b]
+  ? `<li class="brand-logo"><img src="images/brands/${BRAND_LOGOS[b]}.webp" alt="${b}" loading="lazy" decoding="async" /></li>`
+  : `<li>${b}</li>`;
+
 /* ---------- Brand ranges: images live in images/products/<brand>/ ---------- */
 const brandLine = (brand) => (img, name, desc, specs) =>
   ({ cat: "oils", icon: "oil", img: `${brand.toLowerCase()}/${img}`, name: `${brand} ${name}`, brand, desc, specs });
@@ -95,7 +104,7 @@ const PRODUCTS = [
   { cat: "tires",     icon: "tire",    img: "pcr-tire", name: "Passenger Tires (PCR)",      desc: "Tires for cars, SUVs and light vans.", specs: ["R13–R22", "SUV", "All-season"] },
   { cat: "tires",     icon: "tire",    img: "tbr-tire", name: "Truck & Bus Tires (TBR)",    desc: "Steer, drive and trailer tires for trucks and buses.", specs: ["22.5\"", "24.5\"", "Radial"] },
   { cat: "tires",     icon: "tire",    img: "moto-tire", name: "Motorcycle Tires",           desc: "Front and rear tires for motorcycles and scooters.", specs: ["Tube", "Tubeless", "Scooter"] },
-  { cat: "batteries", icon: "battery", img: "car-battery", name: "Passenger Car Batteries",    desc: "Maintenance-free batteries for cars and SUVs.", specs: ["12V", "45–100Ah"] },
+  { cat: "batteries", icon: "battery", img: "five-lotus-battery", name: "Passenger Car Batteries",    desc: "Maintenance-free batteries for cars and SUVs.", specs: ["12V", "45–100Ah"] },
   { cat: "batteries", icon: "battery", img: "hd-battery", name: "Heavy-Duty Batteries",       desc: "High-capacity batteries for trucks, buses and equipment.", specs: ["12V", "120–200Ah"] },
   { cat: "batteries", icon: "battery", img: "moto-battery", name: "Motorcycle Batteries",       desc: "Compact batteries for motorcycles and scooters.", specs: ["12V", "4–20Ah"] },
   { cat: "batteries", icon: "battery", img: "gel-battery", name: "Deep Cycle Gel Batteries",   desc: "Gel batteries for solar, UPS and backup power.", specs: ["Gel", "Deep cycle"] },
@@ -442,7 +451,7 @@ $("#brandGroups").innerHTML = Object.values(CATEGORIES)
   .map((c) => `
     <div class="brand-group reveal">
       <p class="brand-group__title"><span>${c.step}</span>${c.label}</p>
-      <ul class="brand-group__list">${c.brands.map((b) => `<li>${b}</li>`).join("")}</ul>
+      <ul class="brand-group__list">${c.brands.map(brandBadge).join("")}</ul>
     </div>`).join("");
 
 /* ---------- Photo credits ---------- */
@@ -554,6 +563,21 @@ const productCard = (p, i) => `
     </button>
   </article>`;
 
+// Tires and Batteries tabs: the brands we stock, as logos (Tires also shows the Doublestar range)
+const brandStrip = $("#brandStrip");
+const renderBrandStrip = () => {
+  const cat = CATEGORIES[activeFilter];
+  const show = activeFilter === "tires" || activeFilter === "batteries";
+  brandStrip.hidden = !show;
+  if (!show) return;
+  const banner = activeFilter === "tires"
+    ? `<img class="brand-strip__banner" src="images/brands/doublestar-range.webp" alt="Doublestar tire range for cars, SUVs and light trucks" width="1080" height="413" loading="lazy" />`
+    : "";
+  brandStrip.innerHTML = `${banner}
+    <p class="brand-strip__label">${cat.label} brands we stock</p>
+    <ul class="brand-group__list brand-strip__list">${cat.brands.map(brandBadge).join("")}</ul>`;
+};
+
 const renderProducts = () => {
   const q = searchInput.value.trim();
   const list = PRODUCTS.filter((p) => {
@@ -565,6 +589,7 @@ const renderProducts = () => {
   });
   const onOils = activeFilter === "oils";
   oilFilters.hidden = !onOils;
+  renderBrandStrip();
   if (onOils) renderOilChips(list);
   const shown = onOils ? list.filter((p) => brandMatch(p) && typeMatch(p)) : list;
   grid.innerHTML = shown.map(productCard).join("");
