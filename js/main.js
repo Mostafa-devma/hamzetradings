@@ -904,7 +904,8 @@ if (stats) {
 }
 
 // Installable app + offline support (browsers only allow this on https or localhost)
-if ("serviceWorker" in navigator && window.isSecureContext) {
+// (skipped on localhost so local previews always show the latest files)
+if ("serviceWorker" in navigator && window.isSecureContext && location.hostname !== "localhost") {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 
