@@ -178,20 +178,16 @@ button { cursor: pointer; }
 .cart-btn__count[hidden] { display: none; }
 .nav-toggle { display: none; width: 46px; height: 46px; place-items: center; border: 0; background: transparent; color: var(--color-primary-900); border-radius: var(--radius-sm); }
 
-/* ---------- 5b. Entrance: filmed truck arrival (video, js/entrance.js) ---------- */
-/* JS sets --landed (after the unload) */
+/* ---------- 5b. Entrance: the delivered truck in the yard (js/entrance.js) ---------- */
 .arrival { position: relative; background: #0B1120; color: #fff; }
 .arrival__stage {
-  --landed: 0;
   position: relative; height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
   overflow: hidden; isolation: isolate;
-  /* first frame of the film while it loads, over a painted sunset */
-  background: url("../images/arrival/poster.webp") 70% 100% / cover no-repeat,
+  /* the same picture as a background while the canvas sets up, over a painted sunset */
+  background: url("../images/arrival/end.webp") 50% 50% / cover no-repeat,
     linear-gradient(180deg, #0B1120 0%, #243049 38%, #7C2D12 60%, #D97706 72%, #FCD34D 78%, #4a3a2c 79%, #2b2622 100%);
 }
 .arrival__stage > * { position: absolute; }
-/* the video stays rendered (browsers stop decoding hidden video) but the canvas paints over it */
-.arrival__video { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .arrival__canvas { inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s var(--ease); }
 .arrival__stage.is-ready .arrival__canvas { opacity: 1; }
 .arrival__shade { inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5, 8, 15, .72) 0%, rgba(5, 8, 15, .25) 45%, transparent 70%), linear-gradient(180deg, rgba(5, 8, 15, .45), transparent 22%); }
@@ -230,11 +226,9 @@ button { cursor: pointer; }
 .yard-label b { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: #FCD34D; }
 .yard-label::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 16px; background: rgba(252, 211, 77, .7); }
 .yard-label:hover { background: var(--color-accent); border-color: var(--color-accent); }
+.arrival__stage.is-ready .yard-label { opacity: 1; pointer-events: auto; transition: opacity .6s var(--ease) .5s, background .2s, border-color .2s; }
 
-.arrival__bottom { bottom: 0; padding-bottom: var(--space-5); }
-.arrival__time { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #CBD5E1; }
-.arrival__track { position: relative; width: clamp(90px, 16vw, 220px); height: 1px; background: rgba(255, 255, 255, .25); }
-.arrival__bar { position: absolute; left: 0; top: -.5px; height: 2px; width: 0; background: #FCD34D; }
+.arrival__bottom { bottom: 0; padding-bottom: var(--space-5); justify-content: flex-end; }
 .arrival__hint { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
 .arrival__hint .icon { width: 14px; height: 14px; animation: nudgeDown 1.8s ease-in-out infinite; }
 
@@ -245,12 +239,10 @@ button { cursor: pointer; }
   .arrival__lead { font-size: 16px; }
   .arrival__meta { display: none; }
   .arrival__actions .btn { flex: 1 1 auto; min-height: 48px; }
-  #arrivalReplay, .arrival__hint { display: none; }
+  .arrival__hint { display: none; }
   .arrival__label { margin-bottom: var(--space-3); }
   .arrival__lead { margin-bottom: var(--space-4); }
   .yard-label { font-size: 13px; min-height: 34px; }
-  .arrival__time { flex: 1; }
-  .arrival__track { flex: 1; }
 }
 
 /* ---------- 6. Hero ---------- */

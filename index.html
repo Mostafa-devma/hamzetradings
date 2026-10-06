@@ -146,12 +146,9 @@
 
   <main id="main">
 
-    <!-- ================= ENTRANCE: filmed truck arrival (js/entrance.js) ================= -->
+    <!-- ================= ENTRANCE: the delivered truck in the yard (js/entrance.js) ================= -->
     <section class="arrival" id="arrival" aria-label="Hamze General Trading delivers lubricants, tires, filters and batteries">
       <div class="arrival__stage" id="arrivalStage">
-        <video class="arrival__video" id="arrivalVideo" muted playsinline preload="auto" aria-hidden="true" tabindex="-1">
-          <source src="images/arrival/arrival.mp4" type="video/mp4" />
-        </video>
         <canvas class="arrival__canvas" id="arrivalCanvas" aria-hidden="true"></canvas>
         <div class="arrival__shade" aria-hidden="true"></div>
 
@@ -166,7 +163,6 @@
           <p class="arrival__lead">Lubricants, oils, tires, filters and batteries, unloaded at your door across Lebanon.</p>
           <div class="arrival__actions">
             <a href="#products" class="btn btn--accent btn--lg">Shop now <svg class="icon"><use href="#i-arrow"/></svg></a>
-            <button type="button" class="btn btn--ghost btn--lg" id="arrivalReplay">Replay delivery</button>
           </div>
         </div>
 
@@ -176,11 +172,6 @@
         <a class="yard-label" data-anchor="filters" data-jump="filters" href="#products" tabindex="-1"><b>04</b> Filters</a>
 
         <div class="container arrival__bottom">
-          <div class="arrival__time" aria-hidden="true">
-            <span>Arrival</span>
-            <span class="arrival__track"><span class="arrival__bar" id="arrivalBar"></span></span>
-            <span>Unloaded</span>
-          </div>
           <a href="#home" class="arrival__hint">Scroll to explore <svg class="icon"><use href="#i-chevron"/></svg></a>
         </div>
       </div>
