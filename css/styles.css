@@ -178,12 +178,12 @@ button { cursor: pointer; }
 .cart-btn__count[hidden] { display: none; }
 .nav-toggle { display: none; width: 46px; height: 46px; place-items: center; border: 0; background: transparent; color: var(--color-primary-900); border-radius: var(--radius-sm); }
 
-/* ---------- 5b. Entrance: filmed truck arrival (video + scrubbed crane frames, js/entrance.js) ---------- */
-/* JS sets --intro, --yard, --xray (copy phases), --landed (after the unload), --xr (x-ray layer), --away (pull-away), --out (hand-off) */
-.arrival { position: relative; height: 380vh; background: #0B1120; color: #fff; }
+/* ---------- 5b. Entrance: filmed truck arrival (video, js/entrance.js) ---------- */
+/* JS sets --landed (after the unload) */
+.arrival { position: relative; background: #0B1120; color: #fff; }
 .arrival__stage {
-  --intro: 1; --yard: 0; --xray: 0; --landed: 0; --xr: 0; --away: 0; --out: 0; --bw: 100%; --bx: 0px; --by: 0px;
-  position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+  --landed: 0;
+  position: relative; height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
   overflow: hidden; isolation: isolate;
   /* first frame of the film while it loads, over a painted sunset */
   background: url("../images/arrival/poster.webp") 70% 100% / cover no-repeat,
@@ -192,22 +192,7 @@ button { cursor: pointer; }
 .arrival__stage > * { position: absolute; }
 /* the video stays rendered (browsers stop decoding hidden video) but the canvas paints over it */
 .arrival__video { inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.arrival__canvas { inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s var(--ease); transform: scale(calc(1 + var(--away) * .14)); transform-origin: 60% 55%; }
-/* X-ray: a blueprint of the aerial shot with a grid and a scan line */
-.arrival__xr {
-  inset: 0; opacity: var(--xr); pointer-events: none; transform: scale(calc(1 + var(--away) * .14)); transform-origin: 60% 55%;
-  background: url("../images/arrival/xray.webp") var(--bx) var(--by) / var(--bw) auto no-repeat, #060E20;
-}
-.arrival__xr::before {
-  content: ""; position: absolute; inset: 0; opacity: .5;
-  background: linear-gradient(rgba(56, 189, 248, .22) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, rgba(56, 189, 248, .22) 1px, transparent 1px) 0 0 / 48px 48px;
-}
-.arrival__xr::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22%;
-  background: linear-gradient(180deg, transparent, rgba(125, 211, 252, .16) 85%, rgba(186, 230, 253, .55));
-  animation: xrScan 3.2s linear infinite;
-}
-@keyframes xrScan { from { transform: translateY(-100%); } to { transform: translateY(460%); } }
+.arrival__canvas { inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s var(--ease); }
 .arrival__stage.is-ready .arrival__canvas { opacity: 1; }
 .arrival__shade { inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5, 8, 15, .72) 0%, rgba(5, 8, 15, .25) 45%, transparent 70%), linear-gradient(180deg, rgba(5, 8, 15, .45), transparent 22%); }
 
@@ -221,15 +206,11 @@ button { cursor: pointer; }
 /* Copy blocks for each phase */
 .arrival__copy { left: 0; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
 .arrival__copy > * { max-width: 560px; }
-.arrival__copy--intro { opacity: var(--intro); transform: translateY(calc(-50% - (1 - var(--intro)) * 40px)); }
 .arrival__copy--intro .arrival__actions { pointer-events: auto; }
-.arrival__copy--yard { opacity: var(--yard); top: 14%; transform: translateY(calc((1 - var(--yard)) * 24px)); }
-.arrival__copy--xray { opacity: var(--xray); transform: translateY(calc(-50% + (1 - var(--xray)) * 24px)); }
 .arrival__label { display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4); font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #CBD5E1; }
 .arrival__label b { padding: 3px 8px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 4px; font-weight: 400; color: #fff; }
 .arrival__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(44px, 5.8vw, 88px); line-height: .96; letter-spacing: -.01em; margin-bottom: var(--space-4); text-shadow: 0 4px 30px rgba(0, 0, 0, .45); }
 .arrival__title em { font-style: italic; color: #FCD34D; }
-.arrival__copy--xray .arrival__title em { color: #38BDF8; }
 .arrival__lead { font-size: 19px; color: #E2E8F0; max-width: 44ch; margin-bottom: var(--space-5); text-shadow: 0 2px 16px rgba(0, 0, 0, .5); }
 .arrival__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .arrival__actions .btn--ghost { background: rgba(5, 8, 15, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -238,10 +219,6 @@ button { cursor: pointer; }
 .js .arrival__copy--intro > :nth-child(3) { animation-delay: .3s; }
 .js .arrival__copy--intro > :nth-child(4) { animation-delay: .45s; }
 
-.arrival__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 480px; }
-.arrival__stats li { padding: var(--space-3) var(--space-4); border: 1px solid rgba(56, 189, 248, .35); border-radius: var(--radius); background: rgba(5, 11, 26, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.arrival__stats strong { display: block; font-family: var(--font-display); font-size: 40px; line-height: 1; color: #38BDF8; }
-.arrival__stats span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #CBD5E1; }
 
 /* Labels pinned to the pallets in the film (positioned by JS) */
 .yard-label {
@@ -260,17 +237,10 @@ button { cursor: pointer; }
 .arrival__bar { position: absolute; left: 0; top: -.5px; height: 2px; width: 0; background: #FCD34D; }
 .arrival__hint { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
 .arrival__hint .icon { width: 14px; height: 14px; animation: nudgeDown 1.8s ease-in-out infinite; }
-.arrival__fade { inset: 0; background: var(--color-primary-900); opacity: var(--out); pointer-events: none; }
-
-/* Film unavailable: keep the copy on the poster */
-.arrival__stage.is-fallback .arrival__copy--intro { opacity: 1; }
 
 @media (max-width: 900px) {
-  .arrival { height: 340vh; }
   .arrival__shade { background: linear-gradient(180deg, rgba(5, 8, 15, .75) 0%, rgba(5, 8, 15, .3) 45%, transparent 65%); }
   .arrival__copy { top: var(--space-8); transform: none; }
-  .arrival__copy--intro { transform: translateY(calc((1 - var(--intro)) * -30px)); }
-  .arrival__copy--xray { transform: translateY(calc((1 - var(--xray)) * 24px)); }
   .arrival__title { font-size: clamp(38px, 11vw, 56px); }
   .arrival__lead { font-size: 16px; }
   .arrival__meta { display: none; }
@@ -982,7 +952,6 @@ body.cart-open { overflow: hidden; }
 @keyframes nudgeDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .arrival__xr::after { animation: none; opacity: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }

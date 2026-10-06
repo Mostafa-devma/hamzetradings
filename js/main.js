@@ -891,18 +891,6 @@ openFromHash();
 $("#waFab").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hello Hamze General Trading, I'd like to ask about your products.")}`;
 $("#year").textContent = new Date().getFullYear();
 
-// Real catalog numbers for the 3D entrance's X-ray moment
-const stats = $("#arrivalStats");
-if (stats) {
-  const oilBrands = [...new Set(PRODUCTS.filter((p) => p.brand).map((p) => p.brand))];
-  stats.innerHTML = [
-    [PRODUCTS.length, "products online"],
-    [Object.keys(CATEGORIES).length, "categories"],
-    [PRODUCTS.filter((p) => p.cat === "oils").length, "oils & greases"],
-    [oilBrands.length, oilBrands.join(" & ")],
-  ].map(([n, l]) => `<li><strong>${n}</strong><span>${escapeHTML(String(l))}</span></li>`).join("");
-}
-
 // Installable app + offline support (browsers only allow this on https or localhost)
 // (skipped on localhost so local previews always show the latest files)
 if ("serviceWorker" in navigator && window.isSecureContext && location.hostname !== "localhost") {
