@@ -12,7 +12,9 @@
   <meta property="og:site_name" content="Hamze General Trading" />
   <meta property="og:title" content="Hamze General Trading | Lubricants &amp; more across Lebanon" />
   <meta property="og:description" content="Engine oils, gear oils, ATF and greases from Wolver and Lukoil, plus filters, tires, batteries and more. Order on WhatsApp." />
-  <meta property="og:image" content="images/og-image.jpg" />
+  <meta property="og:image" content="https://www.hamzegeneraltrading.com/images/og-image.jpg" />
+  <meta property="og:url" content="https://www.hamzegeneraltrading.com/" />
+  <link rel="canonical" href="https://www.hamzegeneraltrading.com/" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -24,29 +26,210 @@
 
   <!-- Business details for search engines -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoPartsStore",
-    "name": "Hamze General Trading",
-    "description": "Wholesale and retail supplier of lubricants, filters, tires, batteries, tire tools, additives and coolants in Lebanon.",
-    "telephone": "+961 71 541 633",
-    "email": "info@hamzetrading.com",
-    "image": "images/og-image.jpg",
-    "logo": "images/logo.png",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Saraain El Tahta",
-      "addressRegion": "Bekaa",
-      "addressCountry": "LB"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AutoPartsStore",
+      "@id": "https://www.hamzegeneraltrading.com/#business",
+      "name": "Hamze General Trading",
+      "url": "https://www.hamzegeneraltrading.com/",
+      "description": "Wholesale and retail supplier of engine oils, lubricants, filters, tires, batteries, tire tools, additives and coolants, delivering across Lebanon.",
+      "telephone": "+961 71 541 633",
+      "email": "info@hamzetrading.com",
+      "image": "https://www.hamzegeneraltrading.com/images/og-image.jpg",
+      "logo": "https://www.hamzegeneraltrading.com/images/logo.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Saraain El Tahta",
+        "addressRegion": "Bekaa",
+        "addressCountry": "LB"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Lebanon"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "08:00",
+          "closes": "18:00"
+        }
+      ],
+      "paymentAccepted": "Cash, Bank transfer",
+      "brand": [
+        {
+          "@type": "Brand",
+          "name": "Wolver"
+        },
+        {
+          "@type": "Brand",
+          "name": "Lukoil"
+        },
+        {
+          "@type": "Brand",
+          "name": "Crown"
+        },
+        {
+          "@type": "Brand",
+          "name": "Atlantic"
+        },
+        {
+          "@type": "Brand",
+          "name": "Nova"
+        },
+        {
+          "@type": "Brand",
+          "name": "Petronas"
+        },
+        {
+          "@type": "Brand",
+          "name": "Repsol"
+        },
+        {
+          "@type": "Brand",
+          "name": "Lublan"
+        },
+        {
+          "@type": "Brand",
+          "name": "Technomax"
+        },
+        {
+          "@type": "Brand",
+          "name": "Flowline"
+        },
+        {
+          "@type": "Brand",
+          "name": "Hengst"
+        },
+        {
+          "@type": "Brand",
+          "name": "Mexx"
+        },
+        {
+          "@type": "Brand",
+          "name": "Doublestar"
+        },
+        {
+          "@type": "Brand",
+          "name": "iLink"
+        },
+        {
+          "@type": "Brand",
+          "name": "VinMax"
+        },
+        {
+          "@type": "Brand",
+          "name": "Maxzez"
+        },
+        {
+          "@type": "Brand",
+          "name": "AK"
+        },
+        {
+          "@type": "Brand",
+          "name": "Euro"
+        },
+        {
+          "@type": "Brand",
+          "name": "Five Lotus"
+        },
+        {
+          "@type": "Brand",
+          "name": "Neosung"
+        },
+        {
+          "@type": "Brand",
+          "name": "Apollo"
+        },
+        {
+          "@type": "Brand",
+          "name": "Mondial"
+        },
+        {
+          "@type": "Brand",
+          "name": "Tianneng"
+        },
+        {
+          "@type": "Brand",
+          "name": "Durabelpro"
+        }
+      ]
     },
-    "openingHoursSpecification": [{
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "08:00",
-      "closes": "18:00"
-    }],
-    "brand": [{ "@type": "Brand", "name": "Wolver" }, { "@type": "Brand", "name": "Lukoil" }]
-  }
+    {
+      "@type": "WebSite",
+      "@id": "https://www.hamzegeneraltrading.com/#website",
+      "url": "https://www.hamzegeneraltrading.com/",
+      "name": "Hamze General Trading",
+      "publisher": {
+        "@id": "https://www.hamzegeneraltrading.com/#business"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.hamzegeneraltrading.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I know which oil my vehicle needs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the grade in your owner's manual (for example 5W-30) and use the oil finder at the top of this page. If you're not sure, send us your vehicle's model and year on WhatsApp and we'll match the right oil."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I place an order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add products to your cart, then press “Order via WhatsApp”. Your cart is sent to us as a WhatsApp message and we reply to confirm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a minimum order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We serve single items as well as wholesale quantities for shops and workshops."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are prices shown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prices change often, so we confirm the current price and availability on WhatsApp when you send your order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you deliver?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we deliver across Lebanon. You can also pick up your order from our warehouse in Saraain El Tahta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cash on delivery or pickup, or bank transfer for larger orders."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
@@ -159,7 +342,7 @@
 
         <div class="container arrival__copy arrival__copy--intro">
           <p class="arrival__label"><b>01</b> / Just arrived</p>
-          <h2 class="arrival__title">We deliver what<br /><em>keeps you moving.</em></h2>
+          <h1 class="arrival__title">We deliver what<br /><em>keeps you moving.</em></h1>
           <p class="arrival__lead">Lubricants, oils, tires, filters and batteries, unloaded at your door across Lebanon.</p>
           <div class="arrival__actions">
             <a href="#products" class="btn btn--accent btn--lg">Shop now <svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -186,32 +369,36 @@
         <span>Oils · Filters · Tires · Batteries</span>
       </div>
       <div class="container hero__inner">
-        <div class="hero__content">
-          <p class="hero__label"><b>01</b> / Lubricants &amp; more</p>
-          <h1 class="hero__title">
-            <span class="line line--gold"><span class="oil-word" id="oilWord">Lubricants</span></span>
-            <span class="line"><em>&amp; <span class="rotator" id="rotator" aria-live="polite">more</span>,</em></span>
-            <span class="line"><span>for every vehicle.</span></span>
-          </h1>
-          <p class="hero__lead reveal">
-            Engine oils, gear oils, ATF and greases from brands like Wolver, plus filters, tires, batteries,
-            tire tools, additives and coolants. Wholesale supply across Lebanon: add to cart and order on WhatsApp.
-          </p>
-          <div class="hero__actions reveal">
-            <a href="#products" class="btn btn--accent btn--lg" data-jump="oils">Shop Lubricants <svg class="icon"><use href="#i-arrow"/></svg></a>
-            <a href="#products" class="btn btn--ghost btn--lg">All Products</a>
-          </div>
-          <div class="grade-finder reveal">
-            <span class="grade-finder__label">Find your grade</span>
-            <ul class="grade-finder__list">
-              <li><button type="button" class="grade" data-grade="0W-20">0W-20</button></li>
-              <li><button type="button" class="grade" data-grade="5W-30">5W-30</button></li>
-              <li><button type="button" class="grade" data-grade="5W-40">5W-40</button></li>
-              <li><button type="button" class="grade" data-grade="10W-40">10W-40</button></li>
-              <li><button type="button" class="grade" data-grade="15W-40">15W-40</button></li>
-              <li><button type="button" class="grade" data-grade="ATF">ATF</button></li>
-            </ul>
-          </div>
+        <div class="hero__content finder" id="finder">
+          <h2 class="finder__title">Find the right oil for your vehicle</h2>
+          <p class="finder__lead">Two quick questions and we'll show the oils that fit. Not sure? Send us the car model and year and we'll match it for you.</p>
+
+          <fieldset class="finder__step">
+            <legend>What are you servicing?</legend>
+            <div class="finder__options" id="finderVehicle">
+              <label class="finder__opt"><input type="radio" name="fVehicle" value="car" /><span>Car or SUV</span></label>
+              <label class="finder__opt"><input type="radio" name="fVehicle" value="truck" /><span>Truck, bus or machinery</span></label>
+              <label class="finder__opt"><input type="radio" name="fVehicle" value="moto" /><span>Motorcycle or scooter</span></label>
+              <label class="finder__opt"><input type="radio" name="fVehicle" value="transmission" /><span>Automatic gearbox</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="finder__step" id="finderGradeStep" hidden>
+            <legend id="finderGradeLegend">Which grade does the owner's manual ask for?</legend>
+            <div class="finder__options" id="finderGrade"></div>
+          </fieldset>
+
+          <fieldset class="finder__step" id="finderEngineStep" hidden>
+            <legend>Anything special about the engine?</legend>
+            <div class="finder__options" id="finderEngine">
+              <label class="finder__opt"><input type="radio" name="fEngine" value="any" checked /><span>No, a regular engine</span></label>
+              <label class="finder__opt"><input type="radio" name="fEngine" value="eco" /><span>Hybrid or fuel-saving</span></label>
+              <label class="finder__opt"><input type="radio" name="fEngine" value="dpf" /><span>Diesel with particulate filter (DPF)</span></label>
+              <label class="finder__opt"><input type="radio" name="fEngine" value="old" /><span>Older or high-mileage</span></label>
+            </div>
+          </fieldset>
+
+          <div class="finder__result" id="finderResult" aria-live="polite" hidden></div>
         </div>
 
         <div class="hero__visual reveal">
@@ -428,10 +615,54 @@
           <div class="brand-strip" id="brandStrip" hidden></div>
 
           <div class="product-grid" id="productGrid" aria-live="polite"></div>
+          <button type="button" class="btn btn--outline btn--lg catalog__more" id="catalogMore" hidden><span>Show all products</span></button>
           <div class="catalog__empty" id="catalogEmpty" hidden>
             <p>No match for <strong id="catalogQuery">that</strong> online, but we may still have it in stock.</p>
             <a class="btn btn--wa" id="catalogAsk" href="#contact" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Ask us on WhatsApp</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHO WE SUPPLY (B2B) ================= -->
+    <section class="section sectors" id="sectors" aria-labelledby="sectorsTitle">
+      <div class="container">
+        <header class="sectors__head">
+          <h2 class="section__title" id="sectorsTitle">Who we supply</h2>
+          <p class="section__lead">From a single workshop to a fleet of trucks, we stock what your business runs on and deliver it across Lebanon.</p>
+        </header>
+
+        <ul class="sectors__grid">
+          <li class="sector">
+            <svg class="icon sector__icon" aria-hidden="true"><use href="#i-wrench"/></svg>
+            <h3 class="sector__name">Workshops &amp; garages</h3>
+            <p>Engine and gear oils by the can or the drum, filters and tire tools for everyday service work.</p>
+            <a class="sector__link" href="#products" data-jump="oils">See oils</a>
+          </li>
+          <li class="sector">
+            <svg class="icon sector__icon" aria-hidden="true"><use href="#i-truck"/></svg>
+            <h3 class="sector__name">Fleets &amp; transport</h3>
+            <p>Heavy-duty diesel oils, truck and bus tires and batteries, delivered when your vehicles need them.</p>
+            <a class="sector__link" href="#products" data-jump="tires">See tires</a>
+          </li>
+          <li class="sector">
+            <svg class="icon sector__icon" aria-hidden="true"><use href="#i-gauge"/></svg>
+            <h3 class="sector__name">Construction &amp; agriculture</h3>
+            <p>Heavy-duty oils, greases and batteries for machinery, tractors and generators.</p>
+            <a class="sector__link" href="#products" data-jump="batteries">See batteries</a>
+          </li>
+          <li class="sector">
+            <svg class="icon sector__icon" aria-hidden="true"><use href="#i-package"/></svg>
+            <h3 class="sector__name">Shops &amp; distributors</h3>
+            <p>Wholesale prices on packaged oils, additives and coolants to sell in your own store.</p>
+            <a class="sector__link" href="#products" data-jump="additives">See additives</a>
+          </li>
+        </ul>
+
+        <div class="sectors__cta">
+          <p>Buying for a business? A trade account gets you wholesale prices and scheduled deliveries.</p>
+          <a class="btn btn--wa btn--lg" id="tradeAccount" href="#contact" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Open a trade account</a>
+          <a class="btn btn--outline btn--lg" href="tel:+96171541633"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Call +961 71 541 633</a>
         </div>
       </div>
     </section>
@@ -532,6 +763,10 @@
         </header>
 
         <div class="accordion reveal">
+          <details class="acc">
+            <summary>How do I know which oil my vehicle needs?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+            <p>Check the grade in your owner's manual (for example 5W-30) and use the <a href="#finder">oil finder</a> at the top of this page. If you're not sure, send us your vehicle's model and year on WhatsApp and we'll match the right oil.</p>
+          </details>
           <details class="acc">
             <summary>How do I place an order?<svg class="icon"><use href="#i-chevron"/></svg></summary>
             <p>Add products to your cart, then press “Order via WhatsApp”. Your cart is sent to us as a WhatsApp message and we reply to confirm.</p>

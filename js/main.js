@@ -5,7 +5,6 @@
 /* ---------- Site config: edit contact details here ---------- */
 const CONFIG = {
   whatsapp: "96171541633",           // International format, digits only
-  rotatorWords: ["more", "filters", "tires", "batteries", "tire tools", "additives", "coolants"],
 };
 
 /* ---------- Categories: order, labels and brands ---------- */
@@ -208,20 +207,6 @@ navToggle.addEventListener("click", () => setNav(!nav.classList.contains("is-ope
 nav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { setNav(false); navToggle.focus(); } });
 
-/* ---------- Hero word rotator ---------- */
-const rotator = $("#rotator");
-if (rotator && !reduceMotion) {
-  let i = 0;
-  setInterval(() => {
-    rotator.classList.add("is-out");
-    setTimeout(() => {
-      i = (i + 1) % CONFIG.rotatorWords.length;
-      rotator.textContent = CONFIG.rotatorWords[i];
-      rotator.classList.remove("is-out");
-    }, 300);
-  }, 2600);
-}
-
 /* ---------- Hero: jump into the catalog with a search ---------- */
 // Called from hero clicks only, after the catalog code below has run
 const showInCatalog = (query) => {
@@ -233,7 +218,107 @@ const showInCatalog = (query) => {
   $("#catalogToolbar").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 };
 
-$$(".grade").forEach((btn) => btn.addEventListener("click", () => showInCatalog(btn.dataset.grade)));
+/* ---------- Oil finder: vehicle → grade → engine → matching oils ---------- */
+const finder = $("#finder");
+if (finder) {
+  const VEHICLES = { car: "car or SUV", truck: "truck, bus or machinery", moto: "motorcycle or scooter", transmission: "automatic gearbox" };
+  const ENGINES = { eco: "hybrid or fuel-saving engine", dpf: "diesel with particulate filter", old: "older or high-mileage engine" };
+  const GRADE_RE = /^(\d+W-\d+|ATF|DCT|2T|4T)$/;
+  const gradeStep = $("#finderGradeStep"), gradeBox = $("#finderGrade"), engineStep = $("#finderEngineStep"), result = $("#finderResult");
+  const state = { vehicle: null, grade: "any", engine: "any" };
+
+  // Only real, branded oils are recommended (the generic category items are just placeholders)
+  const oilsFor = (type) => PRODUCTS.filter((p) => p.cat === "oils" && p.brand && p.type === type);
+  const gradesOf = (p) => p.specs.filter((s) => GRADE_RE.test(s));
+  const engineMatch = (p, engine) => {
+    const text = `${p.desc} ${p.specs.join(" ")}`;
+    const g = gradesOf(p)[0] || "";
+    if (engine === "eco") return /hybrid|fuel-saving|fuel-efficient/i.test(text) || ["0W-16", "0W-20", "5W-20"].includes(g);
+    if (engine === "dpf") return /DPF|particulate|low-ash|ACEA C\d/i.test(text);
+    if (engine === "old") return /older|high-mileage|worn/i.test(text) || ["15W-40", "20W-50"].includes(g);
+    return true;
+  };
+  const byGrade = (a, b) => parseInt(a) - parseInt(b) || a.localeCompare(b);
+
+  const radio = (name, value, label, checked) =>
+    `<label class="finder__opt"><input type="radio" name="${name}" value="${escapeHTML(value)}"${checked ? " checked" : ""} /><span>${escapeHTML(label)}</span></label>`;
+
+  const renderGrades = () => {
+    let grades = [...new Set(oilsFor(state.vehicle).flatMap(gradesOf))].sort(byGrade);
+    if (state.vehicle === "moto") grades = grades.filter((g) => /T$/.test(g));   // bikes: ask stroke type, not viscosity
+    $("#finderGradeLegend").textContent = {
+      transmission: "What type of gearbox is it?",
+      moto: "Is the engine two-stroke or four-stroke?",
+    }[state.vehicle] || "Which grade does the owner's manual ask for?";
+    const labels = { ATF: "Automatic (ATF)", DCT: "Dual-clutch (DCT / DSG)", "2T": "Two-stroke (2T)", "4T": "Four-stroke (4T)" };
+    gradeBox.innerHTML = radio("fGrade", "any", "Not sure", true) + grades.map((g) => radio("fGrade", g, labels[g] || g)).join("");
+    gradeStep.hidden = false;
+  };
+
+  const matches = () => {
+    let list = oilsFor(state.vehicle);
+    if (state.grade !== "any") list = list.filter((p) => gradesOf(p).includes(state.grade));
+    if (state.vehicle === "car" && state.engine !== "any") {
+      const narrowed = list.filter((p) => engineMatch(p, state.engine));
+      if (narrowed.length) list = narrowed;   // never narrow to nothing: keep the grade matches instead
+    }
+    return list;
+  };
+
+  const askText = () => {
+    const bits = [VEHICLES[state.vehicle]];
+    if (state.grade !== "any") bits.push(state.grade);
+    if (state.vehicle === "car" && state.engine !== "any") bits.push(ENGINES[state.engine]);
+    return `Hello Hamze General Trading, I need oil for my ${bits.join(", ")}. My vehicle is: `;
+  };
+
+  const renderResult = () => {
+    const list = matches();
+    const shown = list.slice(0, 4);
+    result.innerHTML = `
+      <p class="finder__count">${list.length ? `${list.length} oil${list.length === 1 ? "" : "s"} match${list.length === 1 ? "es" : ""}` : "No exact match online"}</p>
+      <ul class="finder__list">${shown.map((p) => `
+        <li class="finder__item" data-slug="${slugOf(p)}">
+          <img src="images/products/${p.img}.jpg" alt="" width="56" height="56" loading="lazy" />
+          <span class="finder__name">${escapeHTML(p.name)}<small>${escapeHTML(p.specs.join(" · "))}</small></span>
+          <button type="button" class="finder__add product__cta" data-product="${escapeHTML(p.name)}">Add to cart</button>
+        </li>`).join("")}
+      </ul>
+      <div class="finder__actions">
+        ${list.length > shown.length ? `<button type="button" class="btn btn--accent" id="finderAll">See all ${list.length} in the catalog</button>` : ""}
+        <a class="btn btn--wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(askText())}" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Confirm on WhatsApp</a>
+      </div>`;
+    result.hidden = false;
+  };
+
+  finder.addEventListener("change", (e) => {
+    const { name, value } = e.target;
+    if (name === "fVehicle") {
+      state.vehicle = value; state.grade = "any"; state.engine = "any";
+      $$('input[name="fEngine"]', finder).forEach((r) => { r.checked = r.value === "any"; });
+      renderGrades();
+      engineStep.hidden = value !== "car";
+    }
+    if (name === "fGrade") state.grade = value;
+    if (name === "fEngine") state.engine = value;
+    renderResult();
+  });
+
+  finder.addEventListener("click", (e) => {
+    const add = e.target.closest(".finder__add");
+    if (add) return addToCart(add.dataset.product);
+    if (e.target.closest("#finderAll")) {
+      resetOilFilters();
+      setFilter("oils");
+      oilType = state.vehicle;
+      searchInput.value = state.grade === "any" ? "" : state.grade;
+      heroSearch = state.grade !== "any";
+      renderProducts();
+      $("#catalogToolbar").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+  });
+}
 
 /* ---------- Hero: 3D can carousel ---------- */
 const showcase = $("#showcase");
@@ -592,7 +677,11 @@ const renderProducts = () => {
   renderBrandStrip();
   if (onOils) renderOilChips(list);
   const shown = onOils ? list.filter((p) => brandMatch(p) && typeMatch(p)) : list;
-  grid.innerHTML = shown.map(productCard).join("");
+  // Long lists start with a first page; "Show all" reveals the rest (a search always shows everything)
+  const limited = !showAll && !q && shown.length > PAGE;
+  grid.innerHTML = (limited ? shown.slice(0, PAGE) : shown).map(productCard).join("");
+  moreBtn.hidden = !limited;
+  if (limited) moreBtn.querySelector("span").textContent = `Show all ${shown.length} products`;
   syncCounts();
   emptyMsg.hidden = shown.length > 0;
   if (!shown.length) {
@@ -603,8 +692,14 @@ const renderProducts = () => {
   }
 };
 
+const PAGE = 12;
+let showAll = false;
+const moreBtn = $("#catalogMore");
+moreBtn.addEventListener("click", () => { showAll = true; renderProducts(); });
+
 const setFilter = (filter) => {
   if (filter !== activeFilter) resetOilFilters();
+  if (filter !== activeFilter) showAll = false;
   activeFilter = filter;
   if (heroSearch) { searchInput.value = ""; heroSearch = false; }
   tabs.forEach((t) => {
@@ -888,6 +983,7 @@ renderCart();
 openFromHash();
 
 /* ---------- Misc ---------- */
+$("#tradeAccount").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hello Hamze General Trading, I'd like to open a trade account for my business. Business name and type: ")}`;
 $("#waFab").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hello Hamze General Trading, I'd like to ask about your products.")}`;
 $("#year").textContent = new Date().getFullYear();
 
@@ -986,8 +1082,9 @@ if (story) {
     const cur = Math.min(N - 1, Math.floor(f));
     chapters.forEach((el, i) => {
       const local = f - i;
-      const inV = i === 0 ? 1 : ease(clamp01((local + .02) / .28));
-      const outV = i === N - 1 ? 0 : ease(clamp01((local - .78) / .2));
+      // the next chapter starts arriving just before this one has gone, so the stage is never empty
+      const inV = i === 0 ? 1 : ease(clamp01((local + .12) / .24));
+      const outV = i === N - 1 ? 0 : ease(clamp01((local - .74) / .16));
       el.style.setProperty("--in", inV.toFixed(3));
       el.style.setProperty("--out", outV.toFixed(3));
       const on = i === cur;
@@ -997,8 +1094,8 @@ if (story) {
     items.forEach((el) => {
       const i = Number(el.dataset.ch), k = Number(el.dataset.k);
       const local = f - i - k * .04;
-      const inV = i === 0 ? 1 : ease(clamp01((local + .02) / .3));
-      const outV = i === N - 1 ? 0 : ease(clamp01((local - .76 + k * .02) / .2));
+      const inV = i === 0 ? 1 : ease(clamp01((local + .12) / .3));
+      const outV = i === N - 1 ? 0 : ease(clamp01((local - .72 + k * .02) / .18));
       el.style.setProperty("--in", inV.toFixed(3));
       el.style.setProperty("--out", outV.toFixed(3));
       el.style.setProperty("--drift", ((local - .5) * (k - 1) * 14).toFixed(2));

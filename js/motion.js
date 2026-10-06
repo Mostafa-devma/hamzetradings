@@ -128,7 +128,7 @@
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".product__cta, .sheet__add");
     if (!btn || !cartBtn) return;
-    const img = btn.closest(".product, .sheet")?.querySelector("img");
+    const img = btn.closest(".product, .sheet, .finder__item")?.querySelector("img");
     const from = (img || btn).getBoundingClientRect();
     const to = cartBtn.getBoundingClientRect();
     const size = 72;
