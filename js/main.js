@@ -640,10 +640,10 @@ const squash = (t) => t.toLowerCase().replace(/[\s\-_/·.()]+/g, "");
 const matches = (hay, q) => q.split(/\s+/).filter(Boolean).every((word) => squash(hay).includes(squash(word)));
 
 const productCard = (p, i) => `
-  <article class="product" style="animation-delay:${reduceMotion ? 0 : i * 50}ms" data-slug="${slugOf(p)}">
-    <div class="product__media" data-open>
+  <article class="product" style="animation-delay:${reduceMotion ? 0 : i * 50}ms" data-slug="${slugOf(p)}" data-cat="${p.cat}">
+    <div class="product__media${p.brand ? "" : " product__media--photo"}" data-open>
       <img src="images/products/${p.img}.jpg" alt="${escapeHTML(p.name)}" width="600" height="450" loading="lazy" />
-      <span class="product__tag">${CATEGORIES[p.cat].step} · ${escapeHTML(categoryLabel(p.cat))}</span>
+      <span class="product__tag">${escapeHTML(p.brand || categoryLabel(p.cat))}</span>
     </div>
     <h3><button type="button" class="product__name" data-open>${escapeHTML(p.name)}</button></h3>
     <p>${escapeHTML(p.desc)}</p>
