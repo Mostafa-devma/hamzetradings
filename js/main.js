@@ -530,6 +530,12 @@ if (oilCanvas && oilCanvas.getContext) {
   document.addEventListener("visibilitychange", run);
 }
 
+/* ---------- Category tiles: live product counts ---------- */
+$$(".cat-tile").forEach((tile) => {
+  const n = PRODUCTS.filter((p) => p.cat === tile.dataset.filter).length;
+  tile.querySelector(".cat-tile__count").textContent = `${n} product${n === 1 ? "" : "s"}`;
+});
+
 /* ---------- Brands, grouped by category ---------- */
 $("#brandGroups").innerHTML = Object.values(CATEGORIES)
   .filter((c) => c.brands.length)
