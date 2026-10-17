@@ -1024,8 +1024,6 @@ if (story) {
   const copy = $("#storyCopy");
   const shelf = $("#storyShelf");
   const tabsEl = $("#storyTabs");
-  const clock = $("#storyClock");
-  const bar = $("#storyBar");
   const num = $("#storyNum");
   const N = STORY.length;
   const pad = (i) => String(i + 1).padStart(2, "0");
@@ -1047,7 +1045,7 @@ if (story) {
     </div>`).join("")).join("");
 
   tabsEl.innerHTML = STORY.map((c, i) => `
-    <button type="button" class="story__tab" role="tab" data-ch="${i}"><b>${pad(i)}</b><span>${escapeHTML(OIL_TYPES[c.type])}</span></button>`).join("");
+    <button type="button" class="story__tab" role="tab" data-ch="${i}"><span>${escapeHTML(OIL_TYPES[c.type])}</span></button>`).join("");
 
   const chapters = $$(".chapter", copy);
   const items = $$(".shelf__item", shelf);
@@ -1055,14 +1053,10 @@ if (story) {
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const ease = (t) => t * t * (3 - 2 * t);
 
-  // Scroll → progress 0..1 across the pinned stretch of the section
-  const headerH = () => $("#header")?.offsetHeight || 76;
-  const scrollable = () => story.offsetHeight - stage.offsetHeight;
-  const targetProgress = () => clamp01((window.scrollY + headerH() - story.offsetTop) / scrollable());
-  const scrollToChapter = (i) => window.scrollTo({
-    top: story.offsetTop - headerH() + ((i + .45) / N) * scrollable(),
-    behavior: reduceMotion ? "auto" : "smooth",
-  });
+  // The chosen oil type sets the target; the stage glides there (draining one oil, pouring the next)
+  let chosen = 0;
+  const targetProgress = () => (chosen + .5) / N;
+  const showChapter = (i) => { chosen = Math.max(0, Math.min(N - 1, i)); };
 
   // "Shop …" jumps into the catalog with the matching oil type pre-selected
   copy.addEventListener("click", (e) => {
@@ -1073,7 +1067,15 @@ if (story) {
     renderProducts();
     $("#catalogToolbar").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
-  tabBtns.forEach((b) => b.addEventListener("click", () => scrollToChapter(Number(b.dataset.ch))));
+  tabBtns.forEach((b) => b.addEventListener("click", () => showChapter(Number(b.dataset.ch))));
+  // Arrow keys move between the tabs
+  tabsEl.addEventListener("keydown", (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    showChapter(chosen + d);
+    tabBtns[chosen].focus();
+  });
 
   let p = targetProgress(), active = -1;
 
@@ -1101,13 +1103,11 @@ if (story) {
       el.style.setProperty("--drift", ((local - .5) * (k - 1) * 14).toFixed(2));
     });
     tabBtns.forEach((b, i) => {
-      b.style.setProperty("--p", clamp01(f - i).toFixed(3));
-      b.classList.toggle("is-active", i === cur);
-      b.setAttribute("aria-selected", String(i === cur));
+      b.style.setProperty("--p", i === cur ? 1 : 0);
+      b.classList.toggle("is-active", i === chosen);   // the clicked tab, even while the stage is still gliding
+      b.setAttribute("aria-selected", String(i === chosen));
     });
     if (cur !== active) { active = cur; num.textContent = pad(cur); }
-    bar.style.width = `${(p * 100).toFixed(2)}%`;
-    clock.textContent = `00:${(p * 10).toFixed(2).padStart(5, "0")}`;
   };
 
   /* Live oil: a pour stream fills a wavy pool in each chapter's colour, then drains before the next */
