@@ -1226,3 +1226,15 @@ if (story) {
   size();
   layout();
 }
+
+/* ---------- Email links ----------
+   Many computers have no mail app set up, so a mailto: link does nothing.
+   On computers, open a new Gmail message instead; phones keep mailto:. */
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+    const to = a.getAttribute("href").slice(7);
+    a.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+}
